@@ -12586,6 +12586,32 @@ __metadata:
   languageName: node
   linkType: hard
 
+"legal-leaf-commerce@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "legal-leaf-commerce@workspace:."
+  dependencies:
+    "@medusajs/admin-sdk": "npm:2.18.0"
+    "@medusajs/cli": "npm:2.18.0"
+    "@medusajs/framework": "npm:2.18.0"
+    "@medusajs/medusa": "npm:2.18.0"
+    "@medusajs/test-utils": "npm:2.18.0"
+    "@swc/core": "npm:^1.7.28"
+    "@swc/jest": "npm:^0.2.36"
+    "@types/jest": "npm:^29.5.13"
+    "@types/node": "npm:^20.12.11"
+    "@types/react": "npm:^18.3.2"
+    "@types/react-dom": "npm:^18.2.25"
+    jest: "npm:^29.7.0"
+    prop-types: "npm:^15.8.1"
+    react: "npm:^18.3.1"
+    react-dom: "npm:^18.3.1"
+    ts-node: "npm:^10.9.2"
+    typescript: "npm:^5.6.2"
+    vite: "npm:^5.4.14"
+    yalc: "npm:^1.0.0-pre.53"
+  languageName: unknown
+  linkType: soft
+
 "leven@npm:^3.1.0":
   version: 3.1.0
   resolution: "leven@npm:3.1.0"
@@ -12943,32 +12969,6 @@ __metadata:
   checksum: 10c0/d160f31246907e79fed398470285f21bafb45a62869dc469b1c8877f3f064f5eabc4bcc122f9479b8b605bc5c76187d7871cf84c4ee3ecd3e487da1993279928
   languageName: node
   linkType: hard
-
-"medusa-starter-default@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "medusa-starter-default@workspace:."
-  dependencies:
-    "@medusajs/admin-sdk": "npm:2.18.0"
-    "@medusajs/cli": "npm:2.18.0"
-    "@medusajs/framework": "npm:2.18.0"
-    "@medusajs/medusa": "npm:2.18.0"
-    "@medusajs/test-utils": "npm:2.18.0"
-    "@swc/core": "npm:^1.7.28"
-    "@swc/jest": "npm:^0.2.36"
-    "@types/jest": "npm:^29.5.13"
-    "@types/node": "npm:^20.12.11"
-    "@types/react": "npm:^18.3.2"
-    "@types/react-dom": "npm:^18.2.25"
-    jest: "npm:^29.7.0"
-    prop-types: "npm:^15.8.1"
-    react: "npm:^18.3.1"
-    react-dom: "npm:^18.3.1"
-    ts-node: "npm:^10.9.2"
-    typescript: "npm:^5.6.2"
-    vite: "npm:^5.4.14"
-    yalc: "npm:^1.0.0-pre.53"
-  languageName: unknown
-  linkType: soft
 
 "merge-descriptors@npm:1.0.3":
   version: 1.0.3
@@ -16050,11 +16050,11 @@ __metadata:
   linkType: hard
 
 "ua-parser-js@npm:^1.0.35":
-  version: 1.0.41
-  resolution: "ua-parser-js@npm:1.0.41"
+  version: 1.0.42
+  resolution: "ua-parser-js@npm:1.0.42"
   bin:
     ua-parser-js: script/cli.js
-  checksum: 10c0/45dc1f7f3ce8248e0e64640d2e29c65c0ea1fc9cb105594de84af80e2a57bba4f718b9376098ca7a5b0ffe240f8995b0fa3714afa9d36861c41370a378f1a274
+  checksum: 10c0/25d47ab02777dc0052fb48d0bae6a678dffc1aa2ea080f65f77598803cf45f25d6be9670a746b0d10282c0196687d316618fdb420a349acdd36caee0f30a3a5d
   languageName: node
   linkType: hard
 
