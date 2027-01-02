@@ -58,6 +58,10 @@ const { resolve, load, ALIASES } = await import("./netlify/lib/routes.mjs");
 const { nodeRequest, serve } = await import("./netlify/lib/node-compat.mjs");
 const { decorate } = await import("./netlify/lib/edge-headers.mjs");
 const { prepare } = await import("./netlify/lib/runtime.mjs");
+/* Production retired the product feed on 1 Jan 2027 (netlify/lib/closed.mjs). The
+   handlers are still here and still tested, so the suite opens them; the group
+   at the end closes them again and checks what the public gets. */
+process.env.LL_FEEDS_OPEN = "1";
 const cron = await import("./netlify/lib/cron.mjs");
 
 const SITE = "https://legalleafmarket.shop";
@@ -120,7 +124,19 @@ ok("the closed-site block was located", closed.length >= 10, closed.length + " p
 const bad = closed.filter(r => r.status !== 302);
 ok("...and every one is a 302, so closing the site stays reversible", bad.length === 0, bad.map(r => r.from).join(", ") || "all 302");
 
-for (const r of effective.filter(r => r.status !== 200 && !SHOP.test(r.to))) {
+/* Files taken off the site answer 404. The preview still serves them, because the
+   browser suites load the old engine from it. */
+const removed = effective.filter(r => r.status === 404);
+ok("files taken down answer the 404 page, by force", removed.length >= 10 && removed.every(r => r.to === "/404.html") && existsSync("public/404.html"), removed.length + " paths");
+for (const f of ["/gob-promo.js", "/img/gob/*", "/shop-dispensary.js", "/engine.js"]) ok(`${f} is one of them`, removed.some(r => r.from === f));
+for (const f of ["/dispensary", "/dispensary.html", "/gob", "/gob.html"]) ok(`${f} goes to the shop`, closed.some(r => r.from === f));
+for (const f of ["cafe", "shelf", "shop", "contact", "terms", "privacy", "returns", "delivery"]) {
+  const html = readFileSync(`public/${f}.html`, "utf8");
+  const hit = html.match(/dispensary|gob-promo|G\.O\.B\.|good old boys|thca|herballeafmarket\.netlify\.app\/"/i);
+  ok(`${f}.html names no dispensary, G.O.B. or THCA item`, !hit, hit && hit[0]);
+}
+
+for (const r of effective.filter(r => r.status !== 200 && r.status !== 404 && !SHOP.test(r.to))) {
   ok(`${r.from} -> ${r.to} is a redirect in both`, LOCAL_REDIRECTS[r.from] === r.to, LOCAL_REDIRECTS[r.from] || "absent locally");
 }
 /* While the site is closed the loop above has nothing to compare, so it cannot
@@ -569,6 +585,25 @@ const asking = pages.filter(f => readFileSync("public/" + f, "latin1").includes(
 ok("no page loads a script from /_vercel/, a path that only existed there", asking.length === 0, asking.join(", ") || pages.length + " pages");
 ok("...and neither does the share page", !/src="\/_vercel\//.test(readFileSync("api/share.js", "utf8")));
 ok("no handler reads the old platform's environment", !files.some(f => /process\.env\.VERCEL/.test(readFileSync(f, "utf8"))));
+
+/* ------------------------------------------------------------------ */
+group("WHAT THE PUBLIC GETS: THE PRODUCT FEED IS RETIRED");
+delete process.env.LL_FEEDS_OPEN;
+for (const p of ["/api/products", "/api/products?store=puffweiser", "/api/market", "/api/coldwater", "/api/coldwater/ingest", "/api/price-history", "/api/concierge", "/api/kit", "/api/overrides", "/api/comments", "/api/ambassador", "/api/ig-research"]) {
+  r = await call(p);
+  ok(`${p} is 410`, r.status === 410 && /no-store/.test(r.headers.get("cache-control") || ""), String(r.status));
+}
+r = await call("/p/some-product");
+ok("an old product link goes to the shop", r.status === 302 && r.headers.get("location") === "/shop");
+r = await call("/api/catalog");
+body = await json(r);
+const words = /\b(thc\w*|cbd\w*|cbg|cbn|cannabidiol|good old boys|delta.?(8|9|10)|hhc)\b|g\.o\.b/i;
+const left = ((body && body.products) || []).filter(p => words.test([p.title, p.brand, p.type, (p.tags || []).join(" ")].join(" ")));
+ok("the shop's own catalogue still answers", r.status === 200 && body.products.length > 900, body && body.products.length + " products");
+ok("...with no THC, CBD or G.O.B. product in it", left.length === 0, left.map(p => p.id).join(", ") || "none");
+net.calls.length = 0;
+heard = await hearing(() => cron.dispatch("products-refresh", ctx));
+ok("the nightly jobs start nothing", !heard.threw && net.calls.length === 0 && /paused/.test(heard.lines.join(" ")));
 
 console.log(`\n${fails.length ? "FAILED: " + fails.join(" | ") : "All Netlify checks passed."}\n`);
 process.exit(fails.length ? 1 : 0);

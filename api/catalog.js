@@ -50,6 +50,14 @@ export const AGE_RESTRICTED =
 export const BLOCKED =
   /\b(thc|thca|thc-?a|thcp|thcv|thc-?o|delta[- ]?(8|9|10)|d8|d9|d10|hhc|hhc-?p|cannabis|cannabinoid|marijuana|weed|kush|420|dispensary|strain|strains|indica|sativa|pre-?rolls?|prerolls?|hemp flower|smokable hemp|live resin|live rosin|distillate|kratom|amanita|psilocybin|magic mushrooms?|gob|good old boys)\b/i;
 
+/* Cannabinoid products that carry no THC word. Off /shop since 1 Jan 2027: a
+   full-spectrum item can pass the federal limit per container, and the owner
+   wants accessories only. Name, type, vendor and tags decide, never the
+   description: "no CBD" in a herbal blurb is not a CBD product, and hemp paper,
+   wick and plastic are not cannabinoids. */
+const CANNABINOID = /\b(cbd\w*|cbg|cbn|cbc|cannabidiol|cannabigerol|cannabinol|charlotte'?s web|soul cbd|secret nature)\b/i;
+export const offShelf = (p) => CANNABINOID.test([p.title, p.type, p.brand, (p.tags || []).join(' ')].join(' ').replace(/\u2019/g, "'"));
+
 /* Words that drop a SENTENCE from a description, not the product. A bong
    whose blurb says "great for your favourite strain" keeps the bong. */
 const SENTENCE_BLOCK =
@@ -231,7 +239,7 @@ export async function loadCatalog({ fresh = false } = {}) {
     .then((r) => {
       /* One row per handle; the first wins. */
       const seen = new Set();
-      const sourced = r.products.filter((p) => (seen.has(p.id) ? false : (seen.add(p.id), true)));
+      const sourced = r.products.filter((p) => (offShelf(p) || seen.has(p.id) ? false : (seen.add(p.id), true)));
       /* Our own products (api/_house.js) go on whatever the source is, FIRST:
          "Featured" is catalogue order, and these are the ones the owner wants seen. */
       const house = HOUSE_PRODUCTS.filter((p) => (seen.has(p.id) ? false : (seen.add(p.id), true)));

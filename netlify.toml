@@ -96,6 +96,178 @@
   status = 302
   force = true
 
+# Off the site since 1 Jan 2027 (owner): the dispensary, the G.O.B. offers, the
+# capture tools, and the old engine's scripts and data. Pages go to /shop, files
+# are a 404. The endpoints behind them are closed in netlify/lib/closed.mjs.
+
+[[redirects]]
+  from = "/dispensary"
+  to = "/shop"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/dispensary.html"
+  to = "/shop"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/gob"
+  to = "/shop"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/gob.html"
+  to = "/shop"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/ig-studio"
+  to = "/shop"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/ig-studio.html"
+  to = "/shop"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/coldwater-collect"
+  to = "/shop"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/coldwater-collect.html"
+  to = "/shop"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/gob-promo.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/img/gob/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/shop-dispensary.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/engine.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/ll-shop.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/coldwater-collector.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/collector-build.txt"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/reels.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/og-image.png"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/js/coa-modal.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/js/feed-cache.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/js/feed-meta.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/js/gear-categories.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/js/ig-slides-data.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/js/overrides.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/js/photo-view.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/js/rails.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/js/shelf-order.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/js/shelf-return.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/js/shelf-shuffle.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
 [[redirects]]
   from = "/consumable"
   to = "/shop"

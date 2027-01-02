@@ -25,7 +25,6 @@
       <a href="/" class="ext">The Café</a>
       <a href="/shelf" class="ext">The Shelf</a>
       <a href="/shop" aria-current="page">Shop</a>
-      <a href="/dispensary" class="ext">Dispensary</a>
       <a href="/delivery">Delivery</a>
       <a href="/contact">Contact</a>
     </nav>
@@ -37,7 +36,7 @@
   <section class="hero">
     <div class="wrap">
       <h1>The market counter</h1>
-      <p>Browse local stock for hand delivery, request an item from our suppliers<span class="affiliate-jump">, or <a href="#affiliate-heading">visit our partners’ catalogs</a></span>.</p>
+      <p>Request glass, grinders, papers and other accessories from our suppliers. We confirm the order, then bring it to you.</p>
       <ul class="points">
         <li>Hand-delivered in Indiana</li>
         <li>Pay cash at delivery</li>
@@ -48,11 +47,6 @@
   <div class="wrap shop-layout">
     <section class="stock-panel" aria-labelledby="stock-heading">
       <h2 id="stock-heading">Local Orders</h2>
-      <div class="stock-filters" role="group" aria-label="Local availability">
-        <button type="button" class="chip" data-availability="" aria-pressed="true">All local orders</button>
-        <button type="button" class="chip" data-availability="stock" aria-pressed="false">In Stock</button>
-        <button type="button" class="chip" data-availability="special" aria-pressed="false">Special Order</button>
-      </div>
       <div class="shop-filters">
         <div class="search"><label class="skip" for="q">Search</label><input id="q" type="search" placeholder="Search products and brands" autocomplete="off"></div>
         <div><label class="skip" for="market">Market</label><select id="market">
@@ -70,25 +64,16 @@
         </select></div>
       </div>
       <div class="chips" id="chips" role="group" aria-label="Categories"></div>
-      <p class="status" id="status" aria-live="polite">Checking local stock…</p>
+      <p class="status" id="status" aria-live="polite">Loading the catalogue…</p>
       <noscript><p>This shop needs JavaScript to show products. You can also order by email at <a href="mailto:jake@legalleafmarket.shop">jake@legalleafmarket.shop</a>.</p></noscript>
       <div class="grid" id="grid"></div>
       <div class="more"><button type="button" class="btn alt" id="more" hidden>Show more</button></div>
     </section>
     <aside class="affiliate-panel" aria-labelledby="affiliate-heading">
-      <h2 id="affiliate-heading">Affiliate Links</h2>
-      <p>Browse our sister markets and Legal Leaf’s dispensary partners. Partner stores handle their own checkout.</p>
+      <h2 id="affiliate-heading">Sister market</h2>
+      <p>Nicotia Market compares nicotine and tobacco products for adults 21 and over. Partner stores handle their own checkout.</p>
       <ul>
         <li><a class="btn alt" href="https://nicotia-market.netlify.app/">Nicotia Market</a></li>
-        <li><a class="btn alt" href="https://herballeafmarket.netlify.app/">Herbal Leaf Market</a></li>
-        <li>
-          <a class="btn alt" href="/dispensary">Dispensary</a>
-          <ul class="dispensary-partners">
-            <li><a href="/dispensary?shop=puffweiser">Puffweiser Store</a></li>
-            <li><a href="/dispensary?shop=thcasmallbuds">THCA Small Buds</a></li>
-            <li><a href="/dispensary?shop=blacktiecbd">Black Tie CBD</a></li>
-          </ul>
-        </li>
       </ul>
       <p class="fine">We may earn a commission when you buy through an affiliate link.</p>
     </aside>
@@ -150,7 +135,6 @@
       <a href="/" class="ext">The Café</a>
       <a href="/shelf" class="ext">The Shelf</a>
       <a href="/shop" aria-current="page">Shop</a>
-      <a href="/dispensary" class="ext">Dispensary</a>
       <a href="/delivery">Delivery</a>
       <a href="/returns">Returns</a>
       <a href="/privacy">Privacy</a>

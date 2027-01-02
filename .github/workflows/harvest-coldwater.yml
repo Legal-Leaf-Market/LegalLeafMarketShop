@@ -25,11 +25,8 @@
 name: Harvest Coldwater menus
 
 on:
-  schedule:
-    # 07:10 UTC — after midnight across all US timezones, so a run always reads
-    # the day the shop is actually trading, and off the hour because that is
-    # when every other cron on the platform fires.
-    - cron: "10 7 * * *"
+  # The nightly schedule (07:10 UTC) was removed on 1 Jan 2027: production no
+  # longer accepts captures (netlify/lib/closed.mjs).
   workflow_dispatch:
     inputs:
       market:

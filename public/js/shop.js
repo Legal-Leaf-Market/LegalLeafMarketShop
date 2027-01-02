@@ -60,7 +60,7 @@
   function cartLines() { return cart.map(lineOf).filter(Boolean); }
   /* Twin of priceLines() in api/order.js, which is the one that charges. A
      product with `pack` {group, qty, price} prices each full set of qty units in
-     its group at price (G.O.B.: any 2 for $50), dearest units first; one with
+     its group at price (Pack : any 2 for $50), dearest units first; one with
      `taxIncluded` already holds the 7%, which is carved out, not added. */
   var r2 = function (n) { return Math.round(n * 100) / 100; };
   function totals() {

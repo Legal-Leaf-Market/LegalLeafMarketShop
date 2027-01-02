@@ -39,6 +39,21 @@ public/
 
 ---
 
+### Off the site since 1 Jan 2027 (owner)
+
+**No THCA listings, no dispensary page, no product feed, no G.O.B. offers and no CBD on
+legalleafmarket.shop.** This overrides every older note below that says otherwise, including
+"G.O.B. is on /shop". How it is held:
+
+- `netlify/lib/closed.mjs`: an ALLOW list of endpoints. Everything else under `/api/` answers 410,
+  `/p/<id>` goes to `/shop`, and both nightly jobs start nothing.
+- `netlify.toml`: `/dispensary`, `/gob`, `/ig-studio`, `/coldwater-collect` go to `/shop`; the old
+  scripts, `gob-promo.js` and the G.O.B. photos answer 404.
+- `api/_house.js` is empty, and `offShelf()` in `api/catalog.js` drops cannabinoid products.
+- `public/shelf.html` filters the same products out of the list it loads.
+
+Do not relist any of it without the owner saying so. The site as it was is commit `fffb519`.
+
 ## 2. Deploy model (how code goes live)
 
 ```

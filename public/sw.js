@@ -24,7 +24,7 @@
    ============================================================ */
 
 /* Bump this to retire every old cache on the next activate. */
-var VERSION = 'll-shell-v1';
+var VERSION = 'll-shell-v2';
 
 var SHELL = [
   '/',
