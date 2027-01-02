@@ -13,6 +13,7 @@ import { resolve, load } from '../lib/routes.mjs';
 import { serve } from '../lib/node-compat.mjs';
 import { decorate } from '../lib/edge-headers.mjs';
 import { prepare } from '../lib/runtime.mjs';
+import { isClosed, closedAnswer } from '../lib/closed.mjs';
 
 const notFound = () => new Response(JSON.stringify({ error: 'Not found' }), {
   status: 404,
@@ -27,6 +28,7 @@ export default async function api(request, context = {}) {
   prepare();
   const route = resolve(new URL(request.url).pathname);
   if (!route) return notFound();
+  if (isClosed(route.module)) return closedAnswer(route.module);
 
   let handler;
   try {

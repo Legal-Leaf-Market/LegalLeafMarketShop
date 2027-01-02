@@ -72,17 +72,12 @@ console.log('\nCATALOGUE');
   const ids = (res.body.products || []).map((p) => p.id);
   ok('glass, vaporizer, pouches and tea are listed', ['beaker-bong-12', 'lookah-seahorse', 'nicotia-pouches', 'mullein-tea'].every((i) => ids.includes(i)), ids.join(','));
   ok('a G.O.B. row from an import is not', !ids.includes('gob-purple-haze'));
-  const gob = (res.body.products || []).filter((p) => p.tags.includes('gob'));
-  ok('...but our own three G.O.B. 2 mL disposables are (api/_house.js)', gob.length === 3 && ['lemon-cherry-gelato', 'purple-haze', 'strawberry-pie'].every((k) => ids.includes(`gob-${k}-2ml`)), gob.map((p) => p.id).join(','));
-  ok('...at $30, any 2 for $50, tax included, 21+', gob.every((p) => p.price === 30 && p.pack.qty === 2 && p.pack.price === 50 && p.taxIncluded && p.ageRestricted));
-  ok('...and lead the catalogue, so Featured shows them first', ids.slice(0, 3).every((i) => /^gob-/.test(i)), ids.slice(0, 3).join(','));
-  ok('...with their own photos', gob.every((p) => /^\/img\/gob\/.+-packshot\.jpg$/.test(p.image) && p.images.length === 4));
-  const locallyStocked = res.body.products.filter((p) => p.localStock);
-  ok('only the three house disposables are marked locally stocked', locallyStocked.length === 3 && locallyStocked.every((p) => gob.includes(p)));
+  ok('nor are our own G.O.B. disposables, off the site since 1 Jan 2027', !ids.some((i) => /^gob-/.test(i)) && !(res.body.products || []).some((p) => /g\.?o\.?b|good old boys/i.test(p.title + p.brand)));
+  ok('a CBD product is not, and herbs whose blurb says "no CBD" are kept', cat.offShelf({ title: 'Calm Gummies', brand: 'Soul CBD' }) && cat.offShelf({ title: 'CBN Sleep', brand: 'X' }) && cat.offShelf({ title: 'Daily Care', brand: 'Charlotte\u2019s Web' }) && !cat.offShelf({ title: 'Hemp Wick', brand: 'RAW', description: 'no CBD' }));
   ok('THCa flower is not', !ids.includes('thca-flower'));
   ok('delta-8 is not', !ids.includes('delta8-gummies'));
   ok('a $0 row is not', !ids.includes('free-sample'));
-  ok('meta counts what was hidden', res.body.meta.hidden === 4 && res.body.meta.house === 3 && res.body.meta.source === 'shopify', JSON.stringify(res.body.meta));
+  ok('meta counts what was hidden', res.body.meta.hidden === 4 && res.body.meta.house === 0 && res.body.meta.source === 'shopify', JSON.stringify(res.body.meta));
   const by = Object.fromEntries(res.body.products.map((p) => [p.id, p]));
   ok('the vaporizer is flagged 21+', by['lookah-seahorse'].ageRestricted === true);
   ok('nicotine pouches are flagged 21+', by['nicotia-pouches'].ageRestricted === true);
@@ -99,6 +94,7 @@ console.log('\nCATALOGUE');
 
 console.log('\nORDER RULES');
 const { products } = await cat.loadCatalog();
+const { HOUSE_PRODUCTS: HELD } = await import('./test-fixture-house.mjs');
 const NOW = new Date('2026-11-25T12:00:00Z');
 const good = () => ({
   items: [{ id: 'lookah-seahorse', variant: '3', qty: 2, price: 0.01 }, { id: 'beaker-bong-12', qty: 1 }],
@@ -150,7 +146,9 @@ const fieldsOf = (r) => r.errors.map((e) => e.field).sort().join(',');
 console.log('\nG.O.B. PRICING (1 for $30, 2 for $50, tax included)');
 {
   const lcg = { id: 'gob-lemon-cherry-gelato-2ml' }, ph = { id: 'gob-purple-haze-2ml' }, sp = { id: 'gob-strawberry-pie-2ml' };
-  const at = (items) => { const b = good(); b.items = items; return ord.buildOrder(b, products, NOW); };
+  const at = (items) => { const b = good(); b.items = items; return ord.buildOrder(b, HELD.concat(products), NOW); };
+  const live = good(); live.items = [{ ...lcg, qty: 1 }];
+  ok('the live catalogue refuses one', fieldsOf(ord.buildOrder(live, products, NOW)) === 'items');
   let r = at([{ ...lcg, qty: 1 }]);
   ok('one is $30 at the door, nothing added', r.errors.length === 0 && r.order.total === 30 && r.order.subtotal === 28.04, JSON.stringify([r.errors, r.order && r.order.total]));
   ok('...and $1.96 of it is the 7% tax, for the books', r.order.tax === 1.96 && r.order.taxIncluded === 1.96, String(r.order.tax));

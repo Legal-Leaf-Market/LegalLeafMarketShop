@@ -30,6 +30,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { load } from './routes.mjs';
 import { serve } from './node-compat.mjs';
+import { feedsOpen } from './closed.mjs';
 
 export const WORKER_PATH = '/.netlify/functions/cron-worker';
 
@@ -52,6 +53,7 @@ export function authorised(request, secret = process.env.CRON_SECRET || '') {
 
 /** The scheduled half: hand the job to the worker and return at once. */
 export async function dispatch(job, context) {
+  if (!feedsOpen()) { console.log(`[cron] ${job}: paused, the product feed is retired`); return; }
   const secret = process.env.CRON_SECRET || '';
   const site = siteOf(context);
   if (!secret) throw new Error(`[cron] ${job}: CRON_SECRET is not set, so nothing was started`);
@@ -127,6 +129,7 @@ export const JOBS = {
 
 /** The worker half: check the caller, run the named job, log what it cost. */
 export async function work(request, context) {
+  if (!feedsOpen()) { console.log(`[cron] worker: paused, the product feed is retired`); return; }
   const gate = authorised(request);
   if (!gate.ok) { console.error(`[cron] refused: ${gate.why}`); return; }
 
